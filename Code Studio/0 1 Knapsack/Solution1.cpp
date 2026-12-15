@@ -1,0 +1,41 @@
+#include <bits/stdc++.h>
+
+int solve(vector<int> &weight, vector<int> &value, int index, int maxWeight, vector<vector<int>> &dp)
+{
+    if (index == 0)
+    {
+        if (weight[index] <= maxWeight)
+        {
+            return value[index];
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    if (dp[index][maxWeight] != -1)
+    {
+        return dp[index][maxWeight];
+    }
+
+    int inc = 0;
+
+    if (weight[index] <= maxWeight)
+    {
+        inc = value[index] + solve(weight, value, index - 1, maxWeight - weight[index], dp);
+    }
+
+    int exc = solve(weight, value, index - 1, maxWeight, dp);
+
+    dp[index][maxWeight] = max(inc, exc);
+
+    return dp[index][maxWeight];
+}
+
+int knapsack(vector<int> weight, vector<int> value, int n, int maxWeight)
+{
+    vector<vector<int>> dp(n, vector<int>(maxWeight + 1, -1));
+
+    return solve(weight, value, n - 1, maxWeight, dp);
+}
